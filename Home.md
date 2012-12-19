@@ -1,4 +1,3 @@
-
 #Preamble
 
 If you have data in your Web application, then you (or somebody else) probably wants to know something about it, so you write reports to query the data and present it to users in various formats. This usually involves writing code to get data out of a database (or other data source,) processing it, then presenting it through some Web UI. The problem is that pretty much everyone has their own way of writing reports and most implementations are cumbersome, need a lot custom code for each report, and require lengthy 'release cycles' to deploy.
@@ -70,23 +69,22 @@ NOTE: Currently the code will only work from the root of a domain/sub-domain!! e
 -  Enter a name into the 'Name' input field
 -  Type 'CSV', 'XML', or 'SQL' into the 'Type' field depending on what type of report you intend to create (this is lame, I know--soon this will be a dropdown)
 -  Enter a valid SQL SELECT statement into the 'Query' field if you chose type 'SQL', or enter a file path or URI to an XML or CSV file into the 'Input Data URI' field if you chose one of those formats.
--  Load /report/results/1 to see the output of your report results as a basic HTML table.
--  By adding a 'context' GET param to the URI, you can see the results of the report in various formats e.g. /report/results/1?context=json to see the results as a JSON string. Currently supported output context include:
+-  Load /report/load/1 to open the report 'run' screen.
 
 1.  table = Basic HTML table (this is the default if no context is explicitly chosen)
 2.  csv = Comma-delimited file (download) for spreadsheet import
 3.  json = JSON-encoded string
 4.  xml = XML representation of report results
 5.  kml_points = Allows the report results to be rendered on a Google Map
-6.  MORE OUTPUT FORMATS (SUCH AS VISUAL GRAPHS) COMING SOON!
+6.  MORE OUTPUT FORMATS COMING SOON!
 
 
 ##What about input parameters?
 
 -  You can allow user input to be place into your reports by using template tags in the query.
 -  Currently tags take on this format {[tag_name]}
--  Whatever you name the tag, {{article_id}} for instance, will be populated with values from $_GET on the /report/{ID}/results URI e.g. /report/1/results?article_id=5 
--  Squery will see 'article_id=5' from $_GET, create a bound parameter placeholder where the template tag was {[article_id]} and pass the value '5' into the query as a bound parameter.
+-  Whatever you name the tag, {[article_id]} for instance, will be populated with values from $_REQUEST on the /report/render/{ID} URI e.g. /report/render/1?article_id=5 
+-  Squery will see 'article_id=5' from $_REQUEST, create a bound parameter placeholder where the template tag was {[article_id]} and pass the value '5' into the query as a bound parameter.
 -  This feature is in its infancy and will be greatly expanded in the future to allow you to build entire forms simply by placing template tags in your report query and/or input URI!
 
 
