@@ -39,7 +39,8 @@ Squerly attempts to abstract out all the commonalities that most reports share i
 
 - Create an Apache virtual host with a DocumentRoot that points to the Squerly root folder (the path that contains 'index.php') which looks something like this:
 
-<pre>
+<code>
+
   <VirtualHost *:80>
     SetEnv ENVIRONMENT development
     ServerName yoursquerlyhost.com
@@ -50,7 +51,8 @@ Squerly attempts to abstract out all the commonalities that most reports share i
       AllowOverride FileInfo
     </Directory>
   </VirtualHost>
-</pre>
+
+</code>
 
 NOTE: Currently the code will only work from the root of a domain/sub-domain! e.g. http://subdomain.example.com/ANYTHING_HERE/squerly/report will not work but http://subdomain.example.com/squerly/report will.
 
