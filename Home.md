@@ -24,9 +24,9 @@ Squerly attempts to abstract out all the commonalities that most reports share i
 
 
 #Requirements
--  PHP 5.3.7 or newer
+-  PHP 5.3.7 or newer (tested on up to 5.5.9)
 -  [Composer](http://www.getcomposer.org) 
--  Apache Web Server 
+-  [Apache Web Server](http://httpd.apache.org/)
 -  I have only tested Squerly so far on Mac OS X and Linux (Even on Raspberry Pi!,) but it's very possible it could also work on Windows 
 
 
@@ -40,21 +40,23 @@ Squerly attempts to abstract out all the commonalities that most reports share i
 - Create an Apache virtual host with a DocumentRoot that points to the Squerly root folder (the path that contains 'index.php') which looks something like this:
 
 <pre>
-
   <VirtualHost *:80>
     SetEnv ENVIRONMENT development
     ServerName yoursquerlyhost.com
     ServerAlias www.yoursquerlyhost.com
-    DocumentRoot "/var/www/squerly/"
+    DocumentRoot /var/www/squerly/
     DirectoryIndex index.php
+    <Directory /var/www/squerly>
+      AllowOverride FileInfo
+    </Directory>
   </VirtualHost>
-
 </pre>
 
-NOTE: Currently the code will only work from the root of a domain/sub-domain! e.g. subdomain.example.com/anything_here/squerly/report will not work but subdomain.example.com/squerly/report will.
+NOTE: Currently the code will only work from the root of a domain/sub-domain! e.g. http://subdomain.example.com/ANYTHING_HERE/squerly/report will not work but http://subdomain.example.com/squerly/report will.
 
 See the Apache [documentation](http://httpd.apache.org/docs/) if you don't know how to do this.
-
+- Install the required PHP modules: 
+<code>sudo apt-get install php5 php5-sqlite php5-mysql php5-gd</code> (on Linux; use Brew or MacPorts on Mac)
 - Run "composer install" in the root folder (See the [Composer Docs](https://getcomposer.org/doc/00-intro.md) for help if you don't know how to do this.)
 - Rename config/squerly.config.php.default to squerly.config.php and update any necessary settings
 - Edit the config/report_db_connections.json file with your database settings. This file contains the database configuration strings for all databases that are available for SQL-based reports to use (you can put as many database connections in this file as you want.) Currently MySQL, PostgreSQL, and SQLite databases are supported.
